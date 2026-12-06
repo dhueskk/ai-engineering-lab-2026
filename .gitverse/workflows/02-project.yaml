@@ -1,50 +1,80 @@
-name: 02 - Project CI
+name: 02 - StudyTrack Project CI
 
-# Ручной запуск: бережем лимит раннеров в учебной организации.
-# Студент может изменить способ запуска, обосновав необходимость.
 on:
   workflow_dispatch:
 
 jobs:
   produce:
-    name: Создать полезный результат
+    name: Generate StudyTrack report
     runs-on: ubuntu-latest
+
     steps:
-      - name: Получить исходники
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Подготовить Python
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
 
-      # TODO: замените демонстрационный сценарий своим проектом.
-      - name: Выполнить пример из шаблона
-        run: python -m src.project_demo --input data/sample.csv --output dist
+      - name: Analyze student performance
+        run: |
+          python -m src.report --input data/students.csv --output dist
 
-      - name: Сохранить результат первого job
+      - name: Show generated files
+        run: |
+          ls -lh dist/
+          cat dist/summary.json
+
+      - name: Upload StudyTrack report
         uses: actions/upload-artifact@v4
         with:
-          name: project-result
+          name: studytrack-result
           path: dist/
           if-no-files-found: error
           retention-days: 7
 
   consume:
-    name: Использовать результат в другом job
+    name: Verify generated report
     needs: produce
     runs-on: ubuntu-latest
-    steps:
-      - name: Получить исходники
-        uses: actions/checkout@v4
 
-      - name: Получить артефакт первого job
+    steps:
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Download StudyTrack report
         uses: actions/download-artifact@v4
         with:
-          name: project-result
+          name: studytrack-result
           path: received/
 
-      # TODO: замените проверку демонстрационного артефакта
-      # содержательным использованием результата вашего проекта.
-      - name: Прочитать и проверить результат
-        run: python scripts/verify_result.py received/
+      - name: Validate report contents
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          folder = Path("received")
+          summary = json.loads(
+              (folder / "summary.json").read_text(encoding="utf-8")
+          )
+          html = (folder / "report.html").read_text(encoding="utf-8")
+
+          assert summary["total_students"] == 10
+          assert summary["total_records"] == 30
+          assert summary["passed_students"] == 6
+          assert summary["retake_students"] == 4
+          assert summary["pass_rate"] == 60
+          assert "StudyTrack" in html
+
+          for student in summary["students"]:
+              assert student["student_id"] in html
+
+          print("Report verification: PASSED")
+          print("Students:", summary["total_students"])
+          print("Pass rate:", summary["pass_rate"])
+          print("Both output files are valid.")
+          PY
