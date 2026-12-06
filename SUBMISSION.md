@@ -4,7 +4,7 @@
 
 ## Версия на проверку
 
-Для проверки откройте ветку `feature/room-availability` в [студенческом форке](https://gitverse.ru/svetlana_bannyh_v/project_2026). [Исходный шаблон](https://gitverse.ru/urfu_itis_tasks/project_2026)
+Для проверки откройте ветку `feature/room-availability` в [студенческом форке](https://gitverse.ru/svetlana_bannyh_v/project_2026). В списке запусков CI/CD выбирайте эту же ветку. Внутри артефакта сверяйте значение в `commit.txt` с коммитом выбранного запуска. [Исходный шаблон](https://gitverse.ru/urfu_itis_tasks/project_2026)
 
 ## Quality CI
 
