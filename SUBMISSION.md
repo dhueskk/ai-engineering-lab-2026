@@ -4,7 +4,7 @@
 
 ## Версия на проверку
 
-Рабочая ветка — `feature/room-availability`. Адрес студенческого форка и ссылки на два успешных облачных запуска предстоит добавить после публикации. [Исходный шаблон](https://gitverse.ru/urfu_itis_tasks/project_2026)
+Для проверки откройте ветку `feature/room-availability` в [студенческом форке](https://gitverse.ru/svetlana_bannyh_v/project_2026). [Исходный шаблон](https://gitverse.ru/urfu_itis_tasks/project_2026)
 
 ## Quality CI
 
