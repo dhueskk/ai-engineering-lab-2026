@@ -11,6 +11,8 @@ jobs:
           python-version: '3.11'
       - name: Найти окна для занятий от 45 минут
         run: python -m src.rooms --input data/timetable.json --min-minutes 45 --output dist/rooms.txt
+      - name: Собрать отдельное расписание творческих коворкингов
+        run: python -m src.rooms --input data/coworkings.json --min-minutes 90 --output dist/coworkings.txt
       - name: Записать версию расписания и программы
         run: git rev-parse HEAD > dist/commit.txt
       - name: Приложить отчёт и номер коммита к запуску
@@ -19,6 +21,7 @@ jobs:
           name: room-availability
           path: |
             dist/rooms.txt
+            dist/coworkings.txt
             dist/commit.txt
           if-no-files-found: error
           retention-days: 7

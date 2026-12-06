@@ -78,5 +78,80 @@ C
 def test_reference_schedule():
     data = json.loads(Path("data/timetable.json").read_text(encoding="utf-8"))
     result = report(data, 45)
-    assert "А-101\n  11:00–13:30  (150 мин.)\n  15:00–18:00  (180 мин.)" in result
-    assert "А-102\n  12:10–13:00  (50 мин.)\n  14:30–16:00  (90 мин.)" in result
+    sections = result.split("\n\n")
+    assert sections[1].startswith("А-101\n")
+    assert sections[1].endswith("11:00–13:30  (150 мин.)\n  15:00–18:00  (180 мин.)")
+    assert sections[2].startswith("А-102\n")
+    assert sections[2].endswith("12:10–13:00  (50 мин.)\n  14:30–16:00  (90 мин.)")
+
+
+@pytest.mark.parametrize(
+    ("criteria", "names"),
+    [
+        ({"seats": 40}, ["Б-201", "Б-202"]),
+        ({"desks": 9}, ["А-101", "А-102"]),
+        ({"projector": True}, ["А-101", "Б-201", "Б-202"]),
+        ({"internet": True}, ["А-101", "А-102", "Б-201"]),
+        ({"kind": "hall", "internet": True}, ["Б-201"]),
+        ({"seats": 30, "desks": 15, "projector": True, "internet": True}, ["А-101"]),
+        ({"kind": "hall", "desks": 15}, []),
+    ],
+)
+def test_room_filters(criteria, names):
+    data = json.loads(Path("data/timetable.json").read_text(encoding="utf-8"))
+    result = report(data, 45, **criteria)
+    assert [r for r in data["rooms"] if r in result.splitlines()] == names
+    assert ("Нет помещений" in result) == (not names)
+
+
+def test_coworking_cli(tmp_path):
+    output = tmp_path / "creative.txt"
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "src.rooms",
+            "--input",
+            "data/coworkings.json",
+            "--min-minutes",
+            "90",
+            "--seats",
+            "16",
+            "--desks",
+            "8",
+            "--kind",
+            "coworking",
+            "--projector",
+            "--internet",
+            "--output",
+            str(output),
+        ],
+        check=True,
+    )
+    result = output.read_text(encoding="utf-8")
+    assert "Творческие коворкинги на 2026-12-07" in result
+    assert "Макетная мастерская" not in result
+    assert "Медиастудия" in result
+    assert "Брони: 10:00–12:00, 14:30–17:00" in result
+    assert "12:00–14:30  (150 мин.)\n  17:00–20:00  (180 мин.)" in result
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("desks", -1),
+        ("capacity", True),
+        ("internet", "нет"),
+        ("projector", 0),
+        ("kind", "other"),
+    ],
+)
+def test_invalid_profile_even_when_filtered_out(field, value):
+    data = json.loads(Path("data/timetable.json").read_text(encoding="utf-8"))
+    data["rooms"]["А-101"][field] = value
+    with pytest.raises(ValueError, match="А-101"):
+        report(data, 45, seats=1000)
+
+
+def test_old_schedule_cannot_promise_equipment():
+    assert "Нет помещений" in report(timetable({"A": []}), 45, projector=True)
