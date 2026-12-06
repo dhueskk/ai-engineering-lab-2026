@@ -1,38 +1,41 @@
-name: 01 - Quality CI
+name: 01 - StudyTrack Quality CI
 
-# На каждый push в master и при ручном запуске.
 on:
   push:
+    branches:
+      - master
+      - "student/**"
+  pull_request:
     branches:
       - master
   workflow_dispatch:
 
 jobs:
   quality:
-    name: Анализ качества и проверки
+    name: StudyTrack quality checks
     runs-on: ubuntu-latest
+
     steps:
-      - name: Получить исходники
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Подготовить Python
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
 
-      - name: Установить инструменты проверки
+      - name: Install dependencies
         run: python -m pip install -r requirements-dev.txt
 
-      # Выполняем все проверки до конца и возвращаем ненулевой код,
-      # если хотя бы одна проверка обнаружила проблему.
-      - name: Quality gate
-        run: python scripts/quality_gate.py
+      - name: Check Python syntax
+        run: python -m compileall src/studytrack.py src/report.py
 
-      - name: Сохранить отчет, даже при неудаче
-        if: ${{ always() }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: quality-report
-          path: reports/quality.json
-          if-no-files-found: warn
-          retention-days: 7
+      - name: Check code quality
+        run: python -m ruff check src/studytrack.py src/report.py tests/test_studytrack.py
+
+      - name: Run StudyTrack tests
+        run: python -m pytest tests/test_studytrack.py -v
+
+      - name: Validate input dataset
+        run: |
+          python -c "from src.studytrack import load_data, analyze; result = analyze(load_data('data/students.csv')); print(result)"
