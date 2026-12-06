@@ -1,13 +1,12 @@
 name: 02 - Project CI
 
-# Ручной запуск: бережем лимит раннеров в учебной организации.
-# Студент может изменить способ запуска, обосновав необходимость.
+# Ручной запуск сохраняет ресурсы учебного GitVerse.
 on:
   workflow_dispatch:
 
 jobs:
   produce:
-    name: Создать полезный результат
+    name: Построить исследовательский отчёт
     runs-on: ubuntu-latest
     steps:
       - name: Получить исходники
@@ -18,20 +17,24 @@ jobs:
         with:
           python-version: '3.11'
 
-      # TODO: замените демонстрационный сценарий своим проектом.
-      - name: Выполнить пример из шаблона
-        run: python -m src.project_demo --input data/sample.csv --output dist
+      - name: Проверить данные и построить отчёт
+        run: |
+          python -m src.research_report \
+            --cases data/cases.jsonl \
+            --responses data/responses.jsonl \
+            --traces data/traces.jsonl \
+            --output dist
 
-      - name: Сохранить результат первого job
+      - name: Сохранить исследовательский результат
         uses: actions/upload-artifact@v4
         with:
-          name: project-result
+          name: research-report
           path: dist/
           if-no-files-found: error
           retention-days: 7
 
   consume:
-    name: Использовать результат в другом job
+    name: Проверить результат в отдельном job
     needs: produce
     runs-on: ubuntu-latest
     steps:
@@ -41,10 +44,8 @@ jobs:
       - name: Получить артефакт первого job
         uses: actions/download-artifact@v4
         with:
-          name: project-result
+          name: research-report
           path: received/
 
-      # TODO: замените проверку демонстрационного артефакта
-      # содержательным использованием результата вашего проекта.
-      - name: Прочитать и проверить результат
+      - name: Проверить переданный исследовательский отчёт
         run: python scripts/verify_result.py received/

@@ -1,10 +1,10 @@
 name: 01 - Quality CI
 
-# На каждый push в master и при ручном запуске.
+# На каждый push в student/kuusw и при ручном запуске.
 on:
   push:
     branches:
-      - master
+      - student/kuusw
   workflow_dispatch:
 
 jobs:

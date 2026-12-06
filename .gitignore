@@ -10,3 +10,6 @@ dist/
 build/
 *.pyc
 .DS_Store
+.venv/
+
+reports/
