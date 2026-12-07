@@ -1,12 +1,27 @@
-# Примеры; дополните правилами для своего языка и проекта.
+# Локальное окружение, секреты и результаты DataDoctor.
 .env
 .env.*
 !.env.example
 __pycache__/
 .pytest_cache/
 .ruff_cache/
+.idea/
+.venv/
+.venv-*/
+reports/
+report.html
+report.json
+*.egg-info/
 node_modules/
 dist/
 build/
 *.pyc
+*.tmp
+*.temp
+*.swp
+*.log
+*.pem
+*.key
+.streamlit/secrets.toml
+.aws/
 .DS_Store

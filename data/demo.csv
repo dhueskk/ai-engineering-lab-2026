@@ -1,0 +1,14 @@
+order_id,category,units,unit_price,order_value,discount_code,status
+0001,Accessories,1,20,20,NA,delivered
+0002,Accessories,2,20,40,,delivered
+0003,Accessories,3,20,60,SPRING,delivered
+0004,Accessories,4,20,80,SPRING,delivered
+0005,Accessories,5,20,100,NA,delivered
+0006,Accessories,6,20,120,,delivered
+0007,Accessories,7,20,140,NA,delivered
+0008,Accessories,8,20,160,SPRING,delivered
+0009,Accessories,9,20,180,NA,shipped
+0010,Accessories,10,20,200,NA,shipped
+0011,Accessories,11,20,220,NA,shipped
+0012,Accessories,80,20,1600,BULK,
+0005,Accessories,5,20,100,NA,delivered

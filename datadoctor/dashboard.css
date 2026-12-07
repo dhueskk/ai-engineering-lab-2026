@@ -1,0 +1,174 @@
+:root {
+  --cream: #f8f5eb;
+  --paper: #fffcf2;
+  --ink: #181818;
+  --purple: #c4b5fd;
+  --yellow: #fde047;
+  --lime: #bef264;
+  --pink: #f9a8d4;
+  --border: 3px solid var(--ink);
+  --shadow: 6px 6px 0 var(--ink);
+}
+
+.stApp { background: var(--cream); color: var(--ink); }
+[data-testid="stHeader"] { display: none; }
+[data-testid="stDecoration"] { display: none; }
+[data-testid="stMainBlockContainer"] {
+  max-width: 1240px;
+  padding: 2.75rem clamp(1.25rem, 4vw, 4rem) 4rem;
+}
+
+.dd-hero {
+  background: var(--purple);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: clamp(1.25rem, 4.5vw, 3.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.5rem;
+  gap: 1rem;
+  align-items: center;
+  margin: .25rem 0 1.1rem;
+}
+.dd-hero h1 {
+  font-family: "Arial Black", "Segoe UI", system-ui, sans-serif;
+  font-size: clamp(2.75rem, 8.25vw, 7rem);
+  font-weight: 950;
+  letter-spacing: -.075em;
+  line-height: .96;
+  color: var(--ink);
+  margin: 0 0 .85rem;
+  padding: 0;
+}
+.dd-hero p { margin: 0; max-width: 35rem; font-size: clamp(1rem, 2vw, 1.3rem); }
+.dd-mark {
+  width: 6.5rem;
+  height: 6.5rem;
+  background: var(--yellow);
+  border: var(--border);
+  box-shadow: 4px 4px 0 var(--ink);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  transform: rotate(-7deg);
+  padding: 1rem;
+}
+.dd-mark i { background: var(--ink); }
+.dd-mark i:nth-child(1) { grid-area: 1 / 2; }
+.dd-mark i:nth-child(2) { grid-area: 2 / 1 / 3 / 4; }
+.dd-mark i:nth-child(3) { grid-area: 3 / 2; }
+
+.st-key-upload_panel, .st-key-demo_panel {
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: clamp(.9rem, 2vw, 1.5rem);
+  height: 100%;
+}
+.st-key-upload_panel { background: var(--paper); }
+.st-key-demo_panel { background: var(--lime); }
+.st-key-upload_panel h2, .st-key-demo_panel h2 { font-size: 1.5rem; padding-top: 0; }
+[data-testid="stFileUploaderDropzone"] {
+  border: 2px dashed var(--ink);
+  background: var(--cream);
+  border-radius: 2px;
+}
+[data-testid="stFileUploaderDropzone"] button { border: 2px solid var(--ink); }
+[data-testid="stFileUploaderDropzoneInstructions"] span {
+  font-size: 0;
+  visibility: hidden;
+}
+[data-testid="stFileUploaderDropzoneInstructions"] span::after {
+  content: "CSV или XLSX · до 25 МБ";
+  font-size: .8rem;
+  visibility: visible;
+}
+[data-testid="stFileUploaderDropzone"] button p {
+  font-size: 0;
+  visibility: hidden;
+}
+[data-testid="stFileUploaderDropzone"] button p::after {
+  content: "Выбрать файл";
+  font-size: .9rem;
+  visibility: visible;
+}
+
+.stButton button, .stDownloadButton button {
+  color: var(--ink);
+  background: var(--yellow);
+  border: var(--border);
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 var(--ink);
+  min-height: 2.75rem;
+  font-weight: 750;
+  transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease;
+}
+.st-key-load_demo button { background: var(--pink); }
+.stDownloadButton button { background: var(--purple); }
+.stButton button p, .stDownloadButton button p { font-weight: 750; }
+.stButton button:not(:disabled):hover, .stDownloadButton button:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+  background: var(--lime);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.st-key-load_demo button:not(:disabled):hover { background: var(--yellow); }
+.stButton button:not(:disabled):active, .stDownloadButton button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+.stButton button:focus-visible, .stDownloadButton button:focus-visible {
+  outline: 2px dashed var(--ink);
+  outline-offset: 4px;
+}
+
+.dd-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: .85rem;
+  margin: .25rem .3rem .8rem 0;
+}
+.dd-metric {
+  display: flex;
+  flex-direction: column;
+  border: var(--border);
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: .7rem .85rem;
+  background: var(--purple);
+}
+.dd-metric:nth-child(2n) { background: var(--yellow); }
+.dd-metric:nth-child(3n) { background: var(--pink); }
+.dd-metric:nth-child(4n) { background: var(--lime); }
+.dd-metric strong {
+  font-size: clamp(1.65rem, 3vw, 2.65rem);
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.dd-metric span { font-size: .91rem; font-weight: 650; }
+[role="tablist"] { gap: .4rem; flex-wrap: wrap; padding-block: .4rem; }
+[data-testid="stTab"] {
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  padding: .55rem .75rem;
+}
+[data-testid="stTab"][aria-selected="true"] { background: var(--purple); }
+[data-testid="stTab"] .react-aria-SelectionIndicator { display: none; }
+[data-testid="stPlotlyChart"], [data-testid="stDataFrame"] {
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+}
+@media (max-width: 650px) {
+  [data-testid="stMainBlockContainer"] { padding-top: 1.75rem; }
+  .dd-hero { grid-template-columns: 1fr; }
+  .dd-hero h1 { font-size: clamp(2.25rem, 11vw, 3.75rem); }
+  .dd-mark { display: none; }
+  [data-testid="stHorizontalBlock"]:has(.st-key-upload_panel) { flex-wrap: wrap; }
+  [data-testid="stHorizontalBlock"]:has(.st-key-upload_panel) > [data-testid="stColumn"] {
+    min-width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stButton button, .stDownloadButton button { transition: none; }
+}

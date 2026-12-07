@@ -1,0 +1,72 @@
+name: DataDoctor Project CI
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: Generate and verify the demo reports
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the selected revision
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install the DataDoctor CLI
+        run: |
+          python -m pip install .
+          python -m pip check
+
+      - name: Generate HTML and JSON from data/demo.csv
+        id: reports
+        run: |
+          report_dir="$(mktemp -d "$RUNNER_TEMP/datadoctor.XXXXXX")"
+          printf 'directory=%s\n' "$report_dir" >> "$GITHUB_OUTPUT"
+          cd "$RUNNER_TEMP"
+          python -m datadoctor.cli "$GITHUB_WORKSPACE/data/demo.csv" --output-dir "$report_dir"
+
+      - name: Verify both reports against the demo expectations
+        env:
+          REPORT_DIR: ${{ steps.reports.outputs.directory }}
+        run: python scripts/check_demo_reports.py "$REPORT_DIR"
+
+      - name: Record dataset and run provenance
+        id: provenance
+        env:
+          REPORT_DIR: ${{ steps.reports.outputs.directory }}
+        run: |
+          digest="$(sha256sum data/demo.csv)"
+          {
+            printf 'Dataset: data/demo.csv\n'
+            printf 'Dataset description: data/demo.md\n'
+            printf 'Dataset SHA-256: %s\n' "${digest%% *}"
+            printf 'Commit: %s\n' "$GITHUB_SHA"
+            printf 'Run ID: %s\nRun attempt: %s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf 'Run URL: %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
+          } | tee "$REPORT_DIR/provenance.txt"
+
+          retention_days=90
+          if (( GITHUB_RETENTION_DAYS < retention_days )); then
+            retention_days="$GITHUB_RETENTION_DAYS"
+          fi
+          printf 'retention-days=%s\n' "$retention_days" >> "$GITHUB_OUTPUT"
+
+      - name: Upload verified DataDoctor reports
+        uses: actions/upload-artifact@v7
+        with:
+          name: datadoctor-analysis-report
+          path: ${{ steps.reports.outputs.directory }}/
+          if-no-files-found: error
+          retention-days: ${{ steps.provenance.outputs.retention-days }}
