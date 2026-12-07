@@ -2,7 +2,13 @@
 
 DataDoctor анализирует CSV и XLSX перед дальнейшей работой с данными. Он показывает пропуски, дубликаты, типы столбцов, статистику, выбросы и корреляции, формирует рекомендации и экспортирует результаты в HTML и JSON.
 
-В рамках задания разработаны загрузка и анализ таблиц, CLI, интерфейс Streamlit, генерация отчётов и два процесса GitHub Actions. Демо использует синтетические данные, описанные в [data/demo.md](data/demo.md).
+В рамках задания разработаны загрузка и анализ таблиц, CLI, интерфейс Streamlit, генерация отчётов, тесты и два процесса GitHub Actions. История изменений показывает вклад в [коммите реализации](https://github.com/dhueskk/ai-engineering-lab-2026/commit/5c617210f081d97321d628219fe384a1afa04295). Демо использует синтетические данные, описанные в [data/demo.md](data/demo.md).
+
+## Архитектура
+
+- [`app.py`](app.py) и [`datadoctor/cli.py`](datadoctor/cli.py) предоставляют интерактивный и командный способы запуска.
+- [`loading.py`](datadoctor/loading.py) читает CSV и XLSX. [`analysis.py`](datadoctor/analysis.py) вычисляет показатели, [`recommendations.py`](datadoctor/recommendations.py) формирует рекомендации по правилам, а [`models.py`](datadoctor/models.py) описывает структуру результата.
+- [`reports.py`](datadoctor/reports.py) преобразует общий результат анализа в HTML и JSON. [Функциональные тесты](tests/datadoctor/) проверяют ядро и оба способа запуска.
 
 ## Локальный запуск
 
@@ -13,7 +19,7 @@ python -m pip install '.[ui,dev]'
 python -m streamlit run app.py
 ```
 
-В интерфейсе можно загрузить собственный файл или выбрать демоданные. Приложение запускается из рабочей копии, где лежат `app.py`, настройки Streamlit и демоданные. Оформление интерфейса и HTML-отчёта входит в пакет `datadoctor`.
+В интерфейсе можно загрузить собственный файл или выбрать демоданные. После анализа скачайте HTML и JSON с панели результатов.
 
 Для CLI достаточно `python -m pip install .`. В качестве выходного каталога укажите новый каталог.
 
@@ -22,7 +28,7 @@ python -m datadoctor.cli data/demo.csv --output-dir reports/demo
 python scripts/check_demo_reports.py reports/demo
 ```
 
-Пакет `datadoctor/` содержит загрузку, анализ и формирование отчётов. CLI и Streamlit используют одну реализацию анализа. Тесты проекта находятся в `tests/datadoctor/`.
+CLI записывает `report.html` и `report.json` в `reports/demo`. Вторая команда сверяет оба файла с ожидаемыми значениями для демонабора. Для своей таблицы укажите путь к CSV или XLSX. Справка по параметрам доступна через `python -m datadoctor.cli --help`.
 
 ## GitHub Actions
 
