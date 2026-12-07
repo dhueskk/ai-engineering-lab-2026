@@ -1,5 +1,7 @@
 # Сдача DataDoctor
 
+**[Открыть DataDoctor в Streamlit Community Cloud](https://ai-engineering-lab-2026-wwlekd7nmj7kydrwy3qcyf.streamlit.app)**
+
 [Репозиторий на GitHub](https://github.com/dhueskk/ai-engineering-lab-2026) · [Запуск и архитектура проекта](README.md) · [Декларация использования ИИ](AI_MODELS.md)
 
 В рамках задания реализованы CLI и интерфейс Streamlit для анализа CSV и XLSX, проверки качества данных, рекомендации и экспорт в HTML и JSON. [Коммит с реализацией и двумя workflow](https://github.com/dhueskk/ai-engineering-lab-2026/commit/5c617210f081d97321d628219fe384a1afa04295) прошёл оба процесса CI.

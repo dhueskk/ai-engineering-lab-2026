@@ -1,5 +1,7 @@
 # DataDoctor
 
+**[Открыть DataDoctor в Streamlit Community Cloud](https://ai-engineering-lab-2026-wwlekd7nmj7kydrwy3qcyf.streamlit.app)**
+
 DataDoctor анализирует CSV и XLSX перед дальнейшей работой с данными. Он показывает пропуски, дубликаты, типы столбцов, статистику, выбросы и корреляции, формирует рекомендации и экспортирует результаты в HTML и JSON.
 
 В рамках задания разработаны загрузка и анализ таблиц, CLI, интерфейс Streamlit, генерация отчётов, тесты и два процесса GitHub Actions. История изменений показывает вклад в [коммите реализации](https://github.com/dhueskk/ai-engineering-lab-2026/commit/5c617210f081d97321d628219fe384a1afa04295). Демо использует синтетические данные, описанные в [data/demo.md](data/demo.md).
