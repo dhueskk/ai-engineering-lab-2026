@@ -1,0 +1,6 @@
+# Streamlit Community Cloud runtime. Keep versions aligned with pyproject.toml.
+streamlit>=1.68,<2
+plotly>=6,<7
+pandas>=2.2
+numpy>=1.26
+openpyxl>=3.1
